@@ -1,4 +1,4 @@
 1 Getting Started
-    1.1 First Steps
++     First Steps
 2 Configuration
 
