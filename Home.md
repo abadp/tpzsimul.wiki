@@ -15,11 +15,11 @@ TOPAZ is a general-purpose interconnection network simulator that allows the mod
 
 ***
 ### Documentation ###
-  * [Getting Started](http://code.google.com/p/tpzsimul/wiki/GStarted) A quick guide to understad how to get the sources and compile the simulator.
-  * [Simulator Configuration](http://code.google.com/p/tpzsimul/wiki/SimulationConfiguration) How to configure the simulator and most common command line options
-  * [SGML Configuration](http://code.google.com/p/tpzsimul/wiki/SGML) A quick review of SGML configuration files. How to define Routers, Netwkorks and Simulations
-  * [Components Available](http://code.google.com/p/tpzsimul/wiki/Out_of_the_box) A list of the components availables in the _tip_
-  * [GEM5 Integration](http://code.google.com/p/tpzsimul/wiki/GEM5Integration) A small review of **GEM5** integration and an introductory HOW-TO  for using GEM5 with TOPAZ networks
+  * [Getting Started](https://github.com/abadp/tpzsimul/wiki/GStarted) A quick guide to understad how to get the sources and compile the simulator.
+  * [Simulator Configuration](https://github.com/abadp/tpzsimul/wiki/SimulationConfiguration) How to configure the simulator and most common command line options
+  * [SGML Configuration](https://github.com/abadp/tpzsimul/wiki/SGML) A quick review of SGML configuration files. How to define Routers, Netwkorks and Simulations
+  * [Components Available](https://github.com/abadp/tpzsimul/wiki/Out_of_the_box) A list of the components availables in the _tip_
+  * [GEM5 Integration](https://github.com/abadp/tpzsimul/wiki/GEM5Integration) A small review of **GEM5** integration and an introductory HOW-TO  for using GEM5 with TOPAZ networks
 
 ***
 ### Support ###
