@@ -1,37 +1,35 @@
-
-
-# Guide to Compile `TOPAZ network simulator` #
-
+***
 ### Step 1: Get It ###
-> You will need a **[Mercurial](http://mercurial.selenic.com/)** client in order to do so. If you have little idea about DVCS, we suggest to take a look at the best **[Mercurial tutorial](http://hginit.com/)** out there.
+You will need a **[Git](http://git-scm.com/downloads)** client in order to do so. If you have little idea about DVCS, we suggest to take a look at **[Git tutorial](http://git-scm.com/book/en/Getting-Started-Git-Basics)** out there.
 
 ```
-  hg clone https://code.google.com/p/tpzsimul/ tpzsimul 
+  clone command
 ```
 
+***
 ### Step 2: Compile It ###
-
-> The code is structured in 4 directories:
+The code is structured in 4 directories:
 
   * **src** includes the implementation of all classes, i.e., _.cpp_
   * **inc** includes the specification of all classes, i.e., _.hpp_
   * **sgm** includes _SGML_ samples of different router microarchitectures, networks, etc...
   * **mak** is where the simulator has to be compiled
 
-> Therefore, we do the following
+Therefore, we do the following
 
 ```
 shell$ cd tpzsimul/mak
 shell$ make -j 8
 ```
 
-> The host class will be identified and suitable compilation options are set. By default, `Makefile` assumes _gcc_. You can change it editing the `$(HOST_TYPE)` entry in Makefile.
+The host class will be identified and suitable compilation options are set. By default, `Makefile` assumes _gcc_. You can change it editing the `$(HOST_TYPE)` entry in Makefile.
 
-> When the compilation ends, a `tpzsimul/mak/$(HOST_TYPE)/` directory with all objects and **`tpzlib.a`** is created.  The final executable is copied to `tpzsimul/mak/` as **`TPZSimul`**.
+When the compilation ends, a `tpzsimul/mak/$(HOST_TYPE)/` directory with all objects and `tpzlib.a` is created.  The final executable is copied to `tpzsimul/mak/` as `TPZSimul`.
 
+***
 ### Step 3: Use It ###
 
-> To use it, you have to edit **`TPZSimul.ini`** file. This file indicates to TOPAZ where the SGML configuration files are located. It admits relative or absolute paths. This file should be located in the `$(PWD)` where you want to run the simulation. By default it contains:
+To use it, you have to edit **`TPZSimul.ini`** file. This file indicates to TOPAZ where the SGML configuration files are located. It admits relative or absolute paths. This file should be located in the `$(PWD)` where you want to run the simulation. By default it contains:
 
 ```
 <!-- See http://www.atc.unican.es/topaz/ for more information -->
@@ -40,7 +38,7 @@ shell$ make -j 8
 <SimulationFile  id="../sgm/Simula.sgm"  >
 ```
 
-> You have to indicate at **`TPZSimul.ini`** which simulation do you want to run (which is one of the entries of the file `<SimulationFile  id="..."  >`).  If you do not indicate the simulation, TOPAZ will list all of them.
+You have to indicate at `TPZSimul.ini` which simulation do you want to run (which is one of the entries of the file `<SimulationFile  id="..."  >`).  If you do not indicate the simulation, TOPAZ will list all of them.
 
 ```
 shell$ ./TPZSimul 
@@ -54,7 +52,7 @@ M44-WH-BASE , M44-VC-22 , M44-VC-OPT-22 , M44-VC-MUX-22 , M44-VC-MUX-OPT-22 , T4
 T44-VC-MUX-22 , MW16-CT-NOC , MW32-WH-NOC , SMW64-CT-NOC , SMW64-VC-22 , M44-CT-BUF-XBAR ,  )
 ```
 
-> Lets assume we want to use the first simulation, overwriting `Simula.sgm` simulation cycles, applied load and traffic pattern (more info about [command line options](SimulationConfiguration)). We have to write:
+Lets assume we want to use the first simulation, overwriting `Simula.sgm` simulation cycles, applied load and traffic pattern (more info about [command line options](SimulationConfiguration)). We have to write:
 
 ```
 shell$ ./TPZSimul -s M44-CT-NOC -c 100000 -l 0.1 -t RANDOM -D
