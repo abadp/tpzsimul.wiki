@@ -1,6 +1,8 @@
 ***
 ### Overview ###
+<p align='justify'>
 TOPAZ is a general-purpose interconnection network simulator that allows the modeling a wide variety of message routers with different tradeoffs between speed and precision. TOPAZ comes from [SICOSYS](http://www.atc.unican.es/SICOSYS/) simulator, which was originally conceived to obtain results are very close to those obtained by using HDL description of networks components by hardware simulators but at lower computational cost. In order to make the tool easily comprehensible, extensible and reusable, the design of the tool is object-oriented and its implementation is in C++ language. For the models provided, approximately 110 classes, distributed in about 50,000 lines of code have been necessary. The simulator has support for parallel execution using standard POSIX threads. The portability is high: can be used in **any UNIX** platform with a C++ standard compiler.
+</p>
 ***
 ### Announcements ###
   * _02/10/2012_ Initial release publicly available (See [here](http://code.google.com/p/tpzsimul/source/checkout))
@@ -15,11 +17,11 @@ TOPAZ is a general-purpose interconnection network simulator that allows the mod
 
 ***
 ### Documentation ###
-  * [Getting Started](https://github.com/abadp/tpzsimul/wiki/GStarted) A quick guide to understad how to get the sources and compile the simulator.
-  * [Simulator Configuration](https://github.com/abadp/tpzsimul/wiki/SimulationConfiguration) How to configure the simulator and most common command line options
-  * [SGML Configuration](https://github.com/abadp/tpzsimul/wiki/SGML) A quick review of SGML configuration files. How to define Routers, Netwkorks and Simulations
-  * [Components Available](https://github.com/abadp/tpzsimul/wiki/Out_of_the_box) A list of the components availables in the _tip_
-  * [GEM5 Integration](https://github.com/abadp/tpzsimul/wiki/GEM5Integration) A small review of **GEM5** integration and an introductory HOW-TO  for using GEM5 with TOPAZ networks
+  * [Getting Started](GettingStarted) A quick guide to understad how to get the sources and compile the simulator.
+  * [Simulator Configuration](SimulationConfiguration) How to configure the simulator and most common command line options
+  * [SGML Configuration](SGML) A quick review of SGML configuration files. How to define Routers, Netwkorks and Simulations
+  * [Components Available](Out_of_the_box) A list of the components availables in the _tip_
+  * [GEM5 Integration](GEM5Integration) A small review of **GEM5** integration and an introductory HOW-TO  for using GEM5 with TOPAZ networks
 
 ***
 ### Support ###
