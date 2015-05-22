@@ -1,5 +1,6 @@
 ***
 ### Step 1: Get It ###
+
 You will need a **[Git](http://git-scm.com/downloads)** client in order to do so. If you have little idea about DVCS, we suggest to take a look at **[Git tutorial](http://git-scm.com/book/en/Getting-Started-Git-Basics)** out there.
 
 ```
@@ -46,7 +47,8 @@ shell$ ./TPZSimul
  Line=     282
  Text=     TPZBuilder: Does not exist any SGML component with id="(null) " (cont...)
  Help=     Avaliable Simulation (M44-CT-NOC , M44-CT-MC-NOC , M44-WH-NOC , M44-WH-MC-NOC , 
-M44-DAMQ-NOC , M44-DAMQ-MC-NOC , M44-FAST-CT-NOC , M44-FAST-CT-MC-NOC , T44-CT-NOC , T48-CT-MC-NOC , T44-BLESS-NOC , M44-BIDIR-NOC , M44-TEST , M44-MUXED-TEST , M44-MC-TEST , 
+M44-DAMQ-NOC , M44-DAMQ-MC-NOC , M44-FAST-CT-NOC , M44-FAST-CT-MC-NOC , T44-CT-NOC , 
+T48-CT-MC-NOC , T44-BLESS-NOC , M44-BIDIR-NOC , M44-TEST , M44-MUXED-TEST , M44-MC-TEST , 
 T44-MUXED-DOR , T44-MUXED-ADAP , T88-MUXED-DOR , T88-MUXED-ADAP , T44-TEST , T44-MC-TEST , 
 M44-WH-BASE , M44-VC-22 , M44-VC-OPT-22 , M44-VC-MUX-22 , M44-VC-MUX-OPT-22 , T44-VC-22 , 
 T44-VC-MUX-22 , MW16-CT-NOC , MW32-WH-NOC , SMW64-CT-NOC , SMW64-VC-22 , M44-CT-BUF-XBAR ,  )
