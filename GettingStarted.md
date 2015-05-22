@@ -54,7 +54,7 @@ M44-WH-BASE , M44-VC-22 , M44-VC-OPT-22 , M44-VC-MUX-22 , M44-VC-MUX-OPT-22 , T4
 T44-VC-MUX-22 , MW16-CT-NOC , MW32-WH-NOC , SMW64-CT-NOC , SMW64-VC-22 , M44-CT-BUF-XBAR ,  )
 ```
 
-Lets assume we want to use the first simulation, overwriting `Simula.sgm` simulation cycles, applied load and traffic pattern (more info about [command line options](SimulationConfiguration)). We have to write:
+Lets assume we want to use the first simulation, overwriting `Simula.sgm` simulation cycles, applied load and traffic pattern (more info about [command line options](CommandLine)). We have to write:
 
 ```
 shell$ ./TPZSimul -s M44-CT-NOC -c 100000 -l 0.1 -t RANDOM -D
