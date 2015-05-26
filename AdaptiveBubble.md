@@ -1,7 +1,6 @@
-# Introduction #
-<p align='justify'>
-A link to the paper describing this router can be found <a href='http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.24.2281'>here</a>. The main characteristics of this router are its packet-level flow control and its deadlock avoidance mechanism. Based on injection restrictions, this router is able to preform <b>fully adaptive</b> routing in a torus topology with only two virtual channels per message type. Flow control in this router is applied at packet level (Cut-Through), so buffer sizes must always be multiple of packet size.<br>
-</p>
+***
+### Introduction ###
+A link to the paper describing this router can be found [here](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.24.2281). The main characteristics of this router are its packet-level flow control and its deadlock avoidance mechanism. Based on injection restrictions, this router is able to preform **fully adaptive** routing in a torus topology with only two virtual channels per message type. Flow control in this router is applied at packet level (Cut-Through), so buffer sizes must always be multiple of packet size.
 
 ```
 <Router id="BUB-ADAP" inputs=4 outputs=4 bufferSize=21 bufferControl=CT injControl=VNET routingControl="ADAP-MUX-BUBBLE">
@@ -139,10 +138,12 @@ A link to the paper describing this router can be found <a href='http://citeseer
       
 </Router>
 ```
-# Details #
-<p align='justify'>
-The sgml restrictions of this router are the following:<br>
-<ul><li>Only CT <i>bufferControl</i> can be employed in this router.<br>
-</li><li>Buffer names must follow strict rules (see corresponding cpp file for further explanation)<br>
-</li><li>A minimum of two buffers is required for each direction and dimension.<br>
-</p>
+
+***
+
+### Details ###
+The sgml restrictions of this router are the following:
++ Only CT **bufferControl** can be employed in this router.
++ Buffer names must follow strict rules (see corresponding cpp file for further explanation).
++ A minimum of two buffers is required for each direction and dimension.
+
