@@ -18,9 +18,8 @@ TOPAZ is a general-purpose interconnection network simulator that allows the mod
 ***
 ### Documentation ###
   * [Getting Started](GettingStarted) A quick guide to understad how to get the sources and compile the simulator.
-  * [Simulator Configuration](SimulationConfiguration) How to configure the simulator and most common command line options
-  * [SGML Configuration](SGML) A quick review of SGML configuration files. How to define Routers, Netwkorks and Simulations
-  * [Components Available](Out_of_the_box) A list of the components availables in the _tip_
+  * [Simulator Configuration](SimulationConfiguration) How to configure the simulator (A quick review of SGML configuration files, how to define Routers, Netwkorks, Simulations) and most common command line options
+  * [Available Components](AvailableComponents) A list of the components availables in the _tip_
   * [GEM5 Integration](GEM5Integration) A small review of **GEM5** integration and an introductory HOW-TO  for using GEM5 with TOPAZ networks
 
 ***
