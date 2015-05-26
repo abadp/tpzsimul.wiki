@@ -1,7 +1,6 @@
-#summary Guide for GEMS integration
+***
 
-
-# Step 1: Get a patched  [GEM5](http://www.gems.org/) #
+### Step 1: Get a patched  [GEM5](http://www.gems.org/) ###
 You can get a modified clone of gem5-devel repository at:
 
 ```
@@ -33,7 +32,9 @@ shell$ cat ../patch | patch -p1       #(at least) up to changeset 8642 the patch
 shell$ hg ci -m "Topaz interface added to gem5-stable"
 ```
 
-# Step 2: Obtain TOPAZ #
+***
+
+### Step 2: Obtain TOPAZ ###
 
 In order to get TOPAZ, you have to download it directly to the directory `gem5/ext` using:
 
@@ -43,7 +44,9 @@ hg clone https://code.google.com/p/tpzsimul/ TOPAZ/
 cd ..
 ```
 
-# Step 3: Use TOPAZ within GEM5 Ruby Network tester #
+***
+
+### Step 3: Use TOPAZ within GEM5 Ruby Network tester ###
 **NOTE:  GEM5 Network tester is broken since this changeset [10089](http://comments.gmane.org/gmane.comp.emulators.m5.users/16287). Network-only mode Doesn't work anymore (last time checked was with dec 2014 stable version).**
 
 To perform this compilation you should have a file at the 'build\_opt' directory where the env variable `USE_TOPAZ` is set to `True`. For example, a simple network tester can be compiled using the 'ALPHA\_Network\_Topaz\_test' configuration file already created which contains:
@@ -64,12 +67,22 @@ scons build/ALPHA_Network_Topaz_test/gem5.opt -j 8
 After a bit, you get the build and to test topaz, you'll have to run a command like the following:
 
 ```
-./build/ALPHA_Network_Topaz_test/gem5.opt ./configs/example/ruby_network_test.py --num-cpus=16 --num-dirs=16 \
---topology=Mesh --mesh-rows=4 --sim-cycles=1000 --injectionrate=0.1 --synthetic=0 --fixed-pkts \
---maxpackets=10000 --topaz-network=T44-CT-NOC 
+./build/ALPHA_Network_Topaz_test/gem5.opt ./configs/example/ruby_network_test.py --num-cpus=16 \
+--num-dirs=16--topology=Mesh --mesh-rows=4 --sim-cycles=1000 --injectionrate=0.1 --synthetic=0 \
+--fixed-pkts --maxpackets=10000 --topaz-network=T44-CT-NOC 
 ```
 
-This may report an error indicating that the SGML component does not exist. This occurs because Topaz requires an ini file indicating which [sgml](SGML) files to use. You need to make use of [Parameters](GEM5Parameters) to specify, among other parameters, where the initialization file of TOPAZ is. The option by default is _./TPZSimul.ini_, so we have two options: creating a file in the directory where GEM5 is invoked and repeat the previous command or creating it somewhere else indicating where it is.
+This may report an error indicating that the SGML component does not exist. This occurs because Topaz requires an ini file indicating which **sgml** files to use. You need to make use of GEM5 Parameters to specify, among other parameters, where the initialization file of TOPAZ is. All the parameters defined at `gem5/config/Ruby.py` are listed in the following table:
+
+| **Option** | **type** | **help** | **Default value** |
+|:-----------|:---------|:---------|:------------------|
+|   **--topaz-init-file**  | string | File that declares _simulation_.sgm, _network_.sgm and _router_.sgm" | "./TPZSimul.ini" |
+|  **--topaz-network**  | string |  Network listed in _simulation_.sgm to be used by TOPAZ| _unset_|
+|   **--topaz-flit-size** | int |  Number of bytes per physical router-to-router wire | 16 |
+|   **--topaz-clock-ratio** |  int | Memory-network clock multiplier| 1 |
+
+
+As seen in the table, the option by default for network inicialization is _./TPZSimul.ini_, so we have two options: creating a file in the directory where GEM5 is invoked and repeat the previous command or creating it somewhere else indicating where it is.
 For the first option you should create a file called  **TPZSimul.ini** in the directory where gem5 is invoked with the following content:
 
 ```
@@ -84,27 +97,36 @@ The downloaded Topaz already provides a file with this content.
 For the second option you need to use one of the command line options of gem5 to make Topaz point to the appropriate directory. This command line option is 'topaz-init-file'. Let's suppose you create this file at top **gem5** directory, then you will have to indicate this directory to the topaz-init-file parameter when invoking gem5. If you do so from its parent directory, this would be the command (notice the new paremeter at the end of the line):
 
 ```
-./build/ALPHA_Network_Topaz_test/gem5.opt ./configs/example/ruby_network_test.py --num-cpus=16 --num-dirs=16\
-  --topology=Mesh --mesh-rows=4 --sim-cycles=1000 --injectionrate=0.1 --synthetic=0 --fixed-pkts --maxpackets=10000\ 
---topaz-network=T44-CT-MC --topaz-init-file="./TPZSimul.ini"
+./build/ALPHA_Network_Topaz_test/gem5.opt ./configs/example/ruby_network_test.py --num-cpus=16 \
+--num-dirs=16 --topology=Mesh --mesh-rows=4 --sim-cycles=1000 --injectionrate=0.1 --synthetic=0 \
+--fixed-pkts --maxpackets=10000 --topaz-network=T44-CT-MC --topaz-init-file="./TPZSimul.ini"
 ```
 
 Either of both options is correct and it is your choice which one to use.
 
-Please, take a look at the 4 network [configurations](gem5conf) availabe in ./ext/TOPAZ/sgm/SimulaGem5.sgm. For sake of simplicity we restrict to 4 configurations, but all of the depicted in ./ext/TOPAZ/sgm/Simula.sgm can be used.  Any of these can be passed through _--topaz-network_ variable. Let's check a different network:
+The 4 network configurations availabe in ./ext/TOPAZ/sgm/SimulaGem5.sgm are: 
++ **T44-CT-MC** Torus 4x4 using VCT, Bubble deadlock avoidance, DOR routing and with multicast support
++ **M44-CT-MC** Mesh 4x4 using VCT, DOR routing and with multicast support
++ **T44-CT-UC** Torus 4x4 using VCT, Bubble deadlock avoidance, DOR routing and without multicast support
++ **M44-CT-UC** Mesh 4x4 using VCT, DOR routing and without multicast support
+
+
+For sake of simplicity we restrict to 4 configurations, but all of the depicted in ./ext/TOPAZ/sgm/Simula.sgm can be used.  Any of these can be passed through _--topaz-network_ variable. 
+
+Let's check a different network:
 
 ```
-./build/ALPHA_Network_Topaz_test/gem5.opt ./configs/example/ruby_network_test.py --num-cpus=16 --num-dirs=16\
-  --topology=Mesh --mesh-rows=4 --sim-cycles=1000 --injectionrate=0.1 --synthetic=0 --fixed-pkts --maxpackets=10000\
-  --topaz-network=M44-CT-MC --topaz-init-file="./TPZSimul.ini"
+./build/ALPHA_Network_Topaz_test/gem5.opt ./configs/example/ruby_network_test.py --num-cpus=16 \
+--num-dirs=16 --topology=Mesh --mesh-rows=4 --sim-cycles=1000 --injectionrate=0.1 --synthetic=0 \
+--fixed-pkts --maxpackets=10000 --topaz-network=M44-CT-MC --topaz-init-file="./TPZSimul.ini"
 ```
 
 After the simulation, TOPAZ results are printed at the end of gem5/ruby.stats file.
 
 _If at some point you want to center your attention in network simulation, TOPAZ is able to work standalone (with higher level of flexibility).  Just follow this [guide](http://code.google.com/p/tpzsimul/wiki/GStarted) . We do not recommend to use GEM5 wrap-up to work with synthetic traffic or traces._
 
-
-# Step 4: Use TOPAZ within a GEM5 Ruby Protocol #
+***
+### Step 4: Use TOPAZ within a GEM5 Ruby Protocol ###
 
 We can use any of the Ruby config files. For example, if we want to use MOESI\_CMP\_token protocol (multicast and inordered traffic) we should create a file such as `build_opt/ALPHA_token_topaz`:
 
@@ -124,9 +146,9 @@ scons build/ALPHA_token_topaz/gem5.opt -j 8
 And eventually, we can check it with:
 
 ```
-./build/ALPHA_token_topaz/gem5.opt ./configs/example/ruby_mem_test.py --maxloads 1000  --num-cpus=16 --num-dirs=16 \ 
-   --topology=Mesh --num-l2caches=16 --mesh-rows=4  --topaz-network=T44-CT-UC --topaz-flit-size=16 \
-   --topaz-adaptive-interface-threshold=0 > m5out/topaz.out
+./build/ALPHA_token_topaz/gem5.opt ./configs/example/ruby_mem_test.py --maxloads 1000  --num-cpus=16 \
+--num-dirs=16 --topology=Mesh --num-l2caches=16 --mesh-rows=4  --topaz-network=T44-CT-UC \
+--topaz-flit-size=16 --topaz-adaptive-interface-threshold=0 > m5out/topaz.out
 ```
 
 
@@ -196,17 +218,21 @@ if your are not using the adaptive-interfaz)
 
 ```
 
-## Speeding up the Simulation ##
+***
+
+### Speeding up the Simulation ###
 
 It is possible to disable TOPAZ on-the-fly if the network is lightly loaded.  In such situations, the network contention will be almost zero, being therefore the effect of using the original simple network model in network latency almost negligible. When the applications changes from a compute-intensive phase to a communication-intensice phase, the load will be higher and TOPAZ will be reenabled on-the-fly. This feature is very important, specially when highly detailed models are used for the routers (otherwise, the slowdown will be  substantial). (more [info](GEMSAdaptiveRun)):
 
 ```
-./build/ALPHA_token_topaz/gem5.opt ./configs/example/ruby_mem_test.py -l 1000  --num-cpus=16 --num-dirs=16
-   --topology=Mesh --num-l2caches=16 --mesh-rows=4  --topaz-network=T44-CT-UC 
+./build/ALPHA_token_topaz/gem5.opt ./configs/example/ruby_mem_test.py -l 1000  --num-cpus=16 \
+--num-dirs=16 --topology=Mesh --num-l2caches=16 --mesh-rows=4  --topaz-network=T44-CT-UC \
 --topaz-flit-size=16 --topaz-adaptive-interface-threshold=100
 ```
 
-## Pending Extensions ##
+***
+
+### Pending Extensions ###
 
 Although `topology=` is ignored internally by TOPAZ, it is required to perform the map of ruby components to TOPAZ routers. Since we are using a 4x4 torus, a 4x4 Mesh will be enough to have correct mapping. Because GEM5 does not support the flexibility of GEMS, in terms of topology construction, at this point there is not possible to use File\_specified topologies. In the future it could be interesting to add such feature, since in SoC context, could be very useful.
 
