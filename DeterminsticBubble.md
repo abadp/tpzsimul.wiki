@@ -1,7 +1,7 @@
-# Introduction #
-<p align='justify'>
-This router represents a <i>Flow Control</i> proposal for torus networks which avoids deadlock problems without making use of virtual channels. The original definition and basic theorems of this flow control can be found <a href='http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=634510&userType=&tag=1'>here</a>. The proposal is based on injection restrictions rather than on the restriction of routing possibilities. <i>Flow control</i> is performed at packet level (Virtual Cut-Through) and a minimum buffer space of two packets is required.<br>
-</p>
+***
+
+### Introduction ###
+This router represents a **Flow Control** proposal for torus networks which avoids deadlock problems without making use of virtual channels. The original definition and basic theorems of this flow control can be found [here](http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=634510&userType=&tag=1). The proposal is based on injection restrictions rather than on the restriction of routing possibilities. **Flow control** is performed at packet level (Virtual Cut-Through) and a minimum buffer space of two packets is required.
 
 ```
 <Router id="BUB-DOR" inputs=4 outputs=4 bufferSize=21 bufferControl=CT injControl=VNET routingControl="DOR-MUX-BUBBLE">
@@ -108,12 +108,13 @@ This router represents a <i>Flow Control</i> proposal for torus networks which a
 </Router>
 ```
 
-# Details #
-<p align='justify'>
-As well as the sgml description provided here, this router can also be found in TOPAZ described as a <i>simple router</i> (see <a href='simplerouterSGML.md'>simple router</a>). This allows faster simulations in the early stages of design process.<br>
-This router and the <a href='Adaptive_Bubble.md'>Adaptive Bubble router</a> present great similarities. In fact, the flow control presented through this router is the one employed in the escape channels of the adaptive bubble router.<br>
-The sgml restrictions of this router are the following:<br>
-<ul><li>Only CT bufferControl can be employed in this router.<br>
-</li><li>Buffer names must follow strict rules (see corresponding cpp file for further explanation)<br>
-</li><li>A minimum of two buffers is required for each direction and dimension.<br>
-</p>
+***
+
+### Details ###
+As well as the sgml description provided here, this router can also be found in TOPAZ described as a [simple router](RouterSGML). This allows faster simulations in the early stages of design process.
+This router and the [Adaptive Bubble](AdaptiveBubble) router present great similarities. In fact, the flow control presented through this router is the one employed in the escape channels of the adaptive bubble router.
+The sgml restrictions of this router are the following:
++ Only CT bufferControl can be employed in this router.
++ Buffer names must follow strict rules (see corresponding cpp file for further explanation).
++ A minimum of two buffers is required for each direction and dimension.
+
