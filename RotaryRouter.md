@@ -1,6 +1,7 @@
-# Introduction #
+***
+### Introduction ###
 
-Add your content here.
+
 ```
 <Router id="ROTARY" inputs=4 outputs=4 bufferSize=21 bufferControl=CT routingControl="DOR" >
    <Injector id="INJ" numHeaders=1 typeInj="CT-UC" numMessTypes=4>
@@ -84,10 +85,8 @@ Add your content here.
    
 </Router>
 ```
+***
 
-# Details #
+### Details ###
 
-Add your content here.  Format your content with:
-  * Text in **bold** or _italic_
-  * Headings, paragraphs, and lists
-  * Automatic links to other wiki pages
+
