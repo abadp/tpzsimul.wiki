@@ -36,7 +36,7 @@ Event counting provides more flexibility for the final user than the full integr
 
 ***
 
-### [Multicast Support](MulticastSupport) ###
+### Multicast Support ###
 
 Multicast support is a desireable feature in any network simulator, due to the important performance advantages in network performance provided by hardware multicast support. Most of the router architectures in TOPAZ are able to work with multi-destination traffic. Both Bubble Routers, any Virtual Channel Router configuration (VCTM) and Rotary are able to deal with this kind of messages. In contrast, structures such as Bufferless router cannot provide multicast support due to correctness issues, while Bidirectional router still needs to implement this feature.
 
@@ -54,12 +54,12 @@ For the moment, functions that automatically calculate port masks (both DOR and 
 
 ***
 
-### [3D Networks](3DNetworks) ###
+### 3D Networks ###
 Most routers provided with TOPAZ have support to work with three dimensional networks. Sepparate sgml files are provided to move from 2D to 3D routers. The only step required is to change the content of TPZSimul.ini file. Enjoy.
 
 ***
 
-### [Multithreaded Simulations](MultithreadedSimulations) ###
+### Multithreaded Simulations ###
 TOPAZ has been programmed as a multi-threaded simulator to be executed on multi-core systems with shared memory. We have used pthreads (POSIX standard for threads), so the pthread library is needed by this option to be used. By default multithreading is disabled. To enable it you need to selecta at compile time it.  Just enable the 'PTOPAZ' environment variable on `TOPAZ/mak/Makefile`. Multithread has a "small" overhead in single thread simulations, therefore it is advised to be disabled in such cases. If the simulator has been compiled using this option, when you run a simulation with:
 
 ```
