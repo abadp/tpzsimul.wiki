@@ -1,7 +1,8 @@
-# Introduction #
-<p align='justify'>
-This router represents the baseline configuration of most of the router microarchitecture proposals performed for on-Chip networks. In this router, port buffering is divided into multiple channels which are independently allocated to crossbar resources. This way, active messages are able to pass blocked messages. This <i>Flow Control</i> was originally proposed <a href='http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=127260'>here</a>. As well as the formulation of the flow control, a canonical (general model) architecture for routers employing this flow control was presented <a href='http://cva.stanford.edu/publications/2001/specmodel.pdf'>here</a>. The five-stage pipeline router with Virtual Channel flow control represents the starting point architecture for most of the proposals performed in the on-chip environment. Below, the sgml description of such a router can be found.<br>
-</p>
+***
+
+### Introduction ###
+This router represents the baseline configuration of most of the router microarchitecture proposals performed for on-Chip networks. In this router, port buffering is divided into multiple channels which are independently allocated to crossbar resources. This way, active messages are able to pass blocked messages. This **Flow Control** was originally proposed [here](http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=127260). As well as the formulation of the flow control, a canonical (general model) architecture for routers employing this flow control was presented [here](http://cva.stanford.edu/publications/2001/specmodel.pdf). The five-stage pipeline router with Virtual Channel flow control represents the starting point architecture for most of the proposals performed in the on-chip environment. Below, the sgml description of such a router can be found.
+
 ```
 <Router id="VC-2CH-2MT" inputs=4 outputs=4 bufferSize=10 bufferControl=WH routingControl="DOR">
    <Injector id="INJ" numHeaders=1>
@@ -92,18 +93,16 @@ This router represents the baseline configuration of most of the router microarc
 </Router>
 ```
 
-# Details #
-<p align='justify'>
-Before describing sgml limitations for this router, some peculiarities must be exposed. First, the TOPAZ model for VC router includes support for end-to-end deadlock avoidance through the reservation of a different set of input buffers for each different message type. The number of <i>message types</i> and <i>virtual channels per type</i> can be configured with values from 1 to N. This way, the router of the example, which has two message types and two VCs per message type, requires four buffers per input port to work properly.<br>
-</p>
-<p align='justify'>
-Despite the crossbar tag says the crossbar of this router has 17 inputs, this is not really true. Internally, the crossbar multiplexes all the buffers from the same input port, behaving in reality as a conventional 5x5 crossbar. This is true independently of the number of <i>virtual channels</i> and <i>message types</i>. Additionally, crossbar tag <i>mux</i> variable must always be equal to the product of <i>NumMT</i> and <i>NumVC</i>. Finally, the delay of each pipeline stage can be configured, with values from 1 to N. If we want to fuse some pipeline stages, a zero delay on the earlier pipeline stage will do this work.<br>
-</p>
-<p align='justify'>
-Concerning sgml and TOPAZ, these are the limitations and considerations when working with this router:<br>
-<ul><li>The only <i>bufferControl</i> policies allowed are flit-level ones, WH and DAMQ. DAMQ policy emulates the functionality of a single buffer with multiple VCs like the one employed <a href='here.md'>here</a>.<br>
-</li><li>The minimal buffer size is imposed by round trip delay. The larger the delay at the link, the larger buffer size required.<br>
-</li><li>The only routing policy allowed is Dimension Ordered Routing. Alternative policies such as turn model, odd-even etc are easily implementable and external help with this is welcome.<br>
-</li><li>Multiple injectors are supported<br>
-</li><li>In the crossbar definition, the order of <i>input</i> and <i>output</i> tags is strict. First all X+ inputs, then X-, etc. The last inputs are allways reserved for injectors. Similar with outputs.<br>
-</p>
+***
+
+### Details ###
+Before describing sgml limitations for this router, some peculiarities must be exposed. First, the TOPAZ model for VC router includes support for end-to-end deadlock avoidance through the reservation of a different set of input buffers for each different message type. The number of **message types** and **virtual channels per type** can be configured with values from 1 to N. This way, the router of the example, which has two message types and two VCs per message type, requires four buffers per input port to work properly.
+
+Despite the crossbar tag says the crossbar of this router has 17 inputs, this is not really true. Internally, the crossbar multiplexes all the buffers from the same input port, behaving in reality as a conventional 5x5 crossbar. This is true independently of the number of **virtual channels** and **message types**. Additionally, crossbar tag **mux** variable must always be equal to the product of **NumMT** and **NumVC**. Finally, the delay of each pipeline stage can be configured, with values from 1 to N. If we want to fuse some pipeline stages, a zero delay on the earlier pipeline stage will do this work.
+Concerning sgml and TOPAZ, these are the limitations and considerations when working with this router:
+
++ The only **bufferControl** policies allowed are flit-level ones, WH and DAMQ. DAMQ policy emulates the functionality of a single buffer with multiple VCs.
++ The minimal buffer size is imposed by round trip delay. The larger the delay at the link, the larger buffer size required.
++ The only routing policy allowed is Dimension Ordered Routing. Alternative policies such as turn model, odd-even etc are easily implementable and external help with this is welcome.
++ Multiple injectors are supported.
++ In the crossbar definition, the order of **input** and **output** tags is strict. First all X+ inputs, then X-, etc. The last inputs are allways reserved for injectors. Similar with outputs.
