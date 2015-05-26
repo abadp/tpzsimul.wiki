@@ -2,7 +2,21 @@
 ### Overview ###
 <p align='justify'>
 TOPAZ is a general-purpose interconnection network simulator that allows the modeling a wide variety of message routers with different tradeoffs between speed and precision. TOPAZ comes from [SICOSYS](http://www.atc.unican.es/SICOSYS/) simulator, which was originally conceived to obtain results are very close to those obtained by using HDL description of networks components by hardware simulators but at lower computational cost. In order to make the tool easily comprehensible, extensible and reusable, the design of the tool is object-oriented and its implementation is in C++ language. For the models provided, approximately 110 classes, distributed in about 50,000 lines of code have been necessary. The simulator has support for parallel execution using standard POSIX threads. The portability is high: can be used in **any UNIX** platform with a C++ standard compiler.
-</p>
+
+The code is pretty standard, which supposedly makes the simulator compiler-agnostic. Nevertheless, it uses UNIX features, such as signal management and multithread , that prevents it to be used in Windows OS.  It could be adapted with little effort but we haven't do it.
+
+**Compilers**
+
++ gcc 3.4.xx
++ gcc 4.3.xx
++ icc
+ 
+**OS**
++ Linux
++ Solaris
++ OSX
+
+
 ***
 ### Announcements ###
   * _02/10/2012_ Initial release publicly available (See [here](http://code.google.com/p/tpzsimul/source/checkout))
