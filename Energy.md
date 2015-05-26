@@ -1,12 +1,7 @@
-# Introduction #
-<p align='justify'>Among all the results provided, TOPAZ returns the total count of most significant network events for every simulation. With these values, power/energy evaulation tools such as <a href='.md'>ORION</a> can be easily employed to extract power and energy numbers from a certain network configuration. Configuring both tools to emulate similar router structures, power and energy values (even area) for each event are easily extracted from ORION for a wide range of technologies and operation frequencies.<br>
-<br>
-Event counting provides more flexibility for the final user than the full integration of TOPAZ and ORION. This way, power and energy values extracted from VLSI synthesis tools can be employed instead of ORION models.<br>
-<br>
-<br>
-<hr />
-<h1>Events</h1>
-<p align='justify'>This table describes the events that are measured in topaz. Finding a zero value for a specific event in simulation results can have two different meanings. In some routers (the less), event count is not fully implemented, we are actively working to complete event count for all routers and we would appreciate the report of any bug found in event count. Some events are associated to components not present in every router, being this the only reason to find a zero value in other cases.<br>
+***
+
+###Events###
+This table describes the events that are measured in topaz. Finding a zero value for a specific event in simulation results can have two different meanings. In some routers (the less), event count is not fully implemented, we are actively working to complete event count for all routers and we would appreciate the report of any bug found in event count. Some events are associated to components not present in every router, being this the only reason to find a zero value in other cases.
 <br>
 <table><thead><th> <b>Event</b> </th><th> <b>Description</b> </th></thead><tbody>
 <tr><td> Buffer Writes </td><td> A flit is stored in an input buffer </td></tr>
@@ -21,9 +16,9 @@ Event counting provides more flexibility for the final user than the full integr
 <tr><td> OS Traversal </td><td> a flit traverses Output Stage (Rotary router) </td></tr>
 <tr><td> MP Traversal </td><td> a flit traverses a Multiport Buffer (Rotary router) </td></tr></tbody></table>
 
+***
 
-<hr />
-<h1>Process</h1>
+###Process###
 
 The typical process followed to extract energy numbers involves a few steps described here.<br>
 <ol><li><p align='justify'>TOPAZ Configuration: Choose the router configuration desired through all the parameters in router.sgml.<br>
