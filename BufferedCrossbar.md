@@ -1,7 +1,7 @@
-# Introduction #
-<p align='justify'>
-The only intention of this router is to show the high flexibility of TOPAZ. Simply connecting available basic structures in a different way, we are able to implement a first approach to a router with buffered crossbar. A deep understanding of this kind of crossbar can be found <a href='.md'>here</a>. In this case, simplicity has guided some design decissions which make this structure slightly different form the one proposed in the previous link. This example provides a baseline structure to those interested in the exploration of buffered crossbars.<br>
-</p>
+***
+
+### Introduction ###
+The only intention of this router is to show the high flexibility of TOPAZ. Simply connecting available basic structures in a different way, we are able to implement a first approach to a router with buffered crossbar. This example provides a baseline structure to those interested in the exploration of buffered crossbars.
 
 ```
 <Router id="CT-BUFFERED-XBAR" inputs=4 outputs=4 bufferSize=11 bufferControl=CT routingControl="DOR">
@@ -140,8 +140,7 @@ The only intention of this router is to show the high flexibility of TOPAZ. Simp
    <Output id="4"  type="Y-"   wrapper="MUX4">   
 </Router>
 ```
+***
 
-# Details #
-<p align='justify'>
-Only a few considerations to work with this router. For the moment functionality is very limited, and features such as multiple virtual channels or flit-level flow control are not implemented. The structure of the sgml file is clear. An Input buffer per router port, and a "mid Buffer" per crossbar crosspoint. Crossbar is implemented with multiplexers and demultiplexers.<br>
-</p>
+### Details ###
+Only a few considerations to work with this router. For the moment functionality is very limited, and features such as multiple virtual channels or flit-level flow control are not implemented. The structure of the sgml file is clear. An Input buffer per router port, and a "mid Buffer" per crossbar crosspoint. Crossbar is implemented with multiplexers and demultiplexers.<
